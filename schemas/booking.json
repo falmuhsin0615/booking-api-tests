@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Booking",
+  "type": "object",
+  "required": ["firstname", "lastname", "totalprice", "depositpaid", "bookingdates"],
+  "properties": {
+    "firstname": {"type": "string", "minLength": 1},
+    "lastname": {"type": "string", "minLength": 1},
+    "totalprice": {"type": "integer"},
+    "depositpaid": {"type": "boolean"},
+    "bookingdates": {
+      "type": "object",
+      "required": ["checkin", "checkout"],
+      "properties": {
+        "checkin": {"type": "string", "format": "date"},
+        "checkout": {"type": "string", "format": "date"}
+      },
+      "additionalProperties": false
+    },
+    "additionalneeds": {"type": "string"}
+  },
+  "additionalProperties": false
+}
